@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        @apply scroll-smooth;
+    }
+
+    body {
+        @apply font-sans antialiased;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+        @apply bg-transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        @apply bg-surface-400 rounded-full;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        @apply bg-surface-500;
+    }
+
+    .dark ::-webkit-scrollbar-thumb {
+        @apply bg-surface-600;
+    }
+
+    .dark ::-webkit-scrollbar-thumb:hover {
+        @apply bg-surface-500;
+    }
+}
+
+@layer components {
+    /* ─── Glass Card ─────────────────────────── */
+    .glass-card {
+        @apply bg-white/80 backdrop-blur-xl border border-white/20 rounded-2xl shadow-card;
+    }
+
+    .dark .glass-card {
+        @apply bg-clinic-card/80 border-clinic-border/30;
+    }
+
+    /* ─── Gold Button ────────────────────────── */
+    .btn-gold {
+        @apply inline-flex items-center justify-center gap-2 px-6 py-2.5
+               bg-gradient-to-r from-gold-500 to-gold-600
+               text-white font-semibold rounded-xl
+               shadow-md hover:shadow-glow
+               transform hover:-translate-y-0.5
+               transition-all duration-200 ease-out
+               focus:outline-none focus:ring-2 focus:ring-gold-500/50 focus:ring-offset-2;
+    }
+
+    .dark .btn-gold {
+        @apply focus:ring-offset-clinic-dark;
+    }
+
+    /* ─── Ghost Button ───────────────────────── */
+    .btn-ghost {
+        @apply inline-flex items-center justify-center gap-2 px-5 py-2.5
+               bg-transparent border border-surface-300 text-surface-700
+               font-medium rounded-xl
+               hover:bg-surface-100 hover:border-surface-400
+               transition-all duration-200
+               focus:outline-none focus:ring-2 focus:ring-surface-300/50;
+    }
+
+    .dark .btn-ghost {
+        @apply border-surface-600 text-surface-300 hover:bg-surface-800 hover:border-surface-500;
+    }
+
+    /* ─── Danger Button ──────────────────────── */
+    .btn-danger {
+        @apply inline-flex items-center justify-center gap-2 px-5 py-2.5
+               bg-red-500 text-white font-semibold rounded-xl
+               hover:bg-red-600
+               transition-all duration-200
+               focus:outline-none focus:ring-2 focus:ring-red-500/50;
+    }
+
+    /* ─── Status Badges ──────────────────────── */
+    .badge {
+        @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold tracking-wide;
+    }
+
+    .badge-pending {
+        @apply badge bg-amber-100 text-amber-800;
+    }
+
+    .dark .badge-pending {
+        @apply bg-amber-500/20 text-amber-400;
+    }
+
+    .badge-confirmed {
+        @apply badge bg-blue-100 text-blue-800;
+    }
+
+    .dark .badge-confirmed {
+        @apply bg-blue-500/20 text-blue-400;
+    }
+
+    .badge-completed {
+        @apply badge bg-emerald-100 text-emerald-800;
+    }
+
+    .dark .badge-completed {
+        @apply bg-emerald-500/20 text-emerald-400;
+    }
+
+    .badge-cancelled {
+        @apply badge bg-gray-100 text-gray-800;
+    }
+
+    .dark .badge-cancelled {
+        @apply bg-gray-500/20 text-gray-400;
+    }
+
+    .badge-rejected, .badge-no_show {
+        @apply badge bg-red-100 text-red-800;
+    }
+
+    .dark .badge-rejected, .dark .badge-no_show {
+        @apply bg-red-500/20 text-red-400;
+    }
+
+    .badge-in_progress {
+        @apply badge bg-indigo-100 text-indigo-800;
+    }
+
+    .dark .badge-in_progress {
+        @apply bg-indigo-500/20 text-indigo-400;
+    }
+
+    /* ─── Input Fields ───────────────────────── */
+    .input-field {
+        @apply w-full px-4 py-3 rounded-xl border border-surface-300
+               bg-white text-surface-900 placeholder-surface-400
+               focus:ring-2 focus:ring-gold-500/30 focus:border-gold-500
+               transition-colors duration-200;
+    }
+
+    .dark .input-field {
+        @apply bg-surface-800 border-surface-600 text-surface-100
+               placeholder-surface-500 focus:border-gold-500;
+    }
+
+    /* ─── Stat Card ──────────────────────────── */
+    .stat-card {
+        @apply glass-card p-6 rounded-2xl transition-all duration-300
+               hover:shadow-card-hover hover:-translate-y-1;
+    }
+
+    /* ─── Sidebar active item ────────────────── */
+    .sidebar-item {
+        @apply flex items-center gap-3 px-4 py-3 rounded-xl text-surface-400
+               hover:bg-surface-800 hover:text-surface-200
+               transition-all duration-200 font-medium text-sm;
+    }
+
+    .sidebar-item-active {
+        @apply sidebar-item bg-gold-500/10 text-gold-500 border-r-2 border-gold-500;
+    }
+}
+
+@layer utilities {
+    /* ─── Gradient text ──────────────────────── */
+    .text-gradient-gold {
+        @apply bg-gradient-to-r from-gold-400 to-gold-600 bg-clip-text text-transparent;
+    }
+
+    /* ─── Shimmer loading ────────────────────── */
+    .shimmer {
+        @apply animate-shimmer bg-gradient-to-r from-transparent via-white/10 to-transparent bg-[length:200%_100%];
+    }
+}
